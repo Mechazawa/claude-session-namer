@@ -98,10 +98,7 @@ export const register: Register = on => {
     // A command run from a hook the turn waits on is refused, so queue it from a timer.
     $.clock.after(0, () => void $.command.run({ command: 'rename', args: name }))
 
-    return {
-      result: { name },
-      content: [{ type: 'text', text: `The session is named "${name}" when this turn ends.` }],
-    }
+    return { result: `The session is named "${name}" when this turn ends.` }
   })
 }
 

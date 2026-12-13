@@ -35,3 +35,12 @@ test('an unnamed session is reminded on its first prompt only', async ($, on) =>
   expect(first.additionalContext?.length).toBe(1)
   expect(second.additionalContext).toBeUndefined()
 })
+
+test('a valid name is answered with text the model can read', async ($, on) => {
+  on('tool.check', () => ({ decision: 'allow' as const }))
+  on('command.run', () => ({ text: '' }))
+
+  const ran = await $.tool.call({ tool: TOOL, name: '  Session   namer mod ' })
+
+  expect(ran.result).toBe('The session is named "Session namer mod" when this turn ends.')
+})
