@@ -4,7 +4,7 @@ A Claude Code mod that lets Claude name its own session.
 
 The mod adds the tool `set_session_name`. Claude calls it with a short name, and the mod runs the built-in `/rename` with that name when the turn ends.
 
-- If the session has no name, the tool runs without a prompt. The first prompt of an unnamed session also tells Claude to give it a name.
+- If the session has no name, the tool runs without a prompt. The first prompt of an unnamed session also tells Claude to give it a name when Claude is sure what the work is about. Claude does not have to do this at once.
 - If the session has a name, Claude Code asks you to approve the new name first.
 
 A rename that you do yourself with `/rename <name>` counts as a name.

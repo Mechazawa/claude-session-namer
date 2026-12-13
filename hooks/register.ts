@@ -17,7 +17,7 @@ export const register: Register = on => {
       title: 'Set session name',
       isDeferred: false,
       description:
-        'Sets the name of this Claude Code session, as /rename does. Call it once you know what the session is about and it has no name yet: then it runs without a prompt. When the session already has a name, the person must approve the new one. Use a short name of 2 to 6 words that says what the work is.',
+        'Sets the name of this Claude Code session, as /rename does. There is no hurry: call it only when you are sure what the session is about, which can take several turns. If the session has no name yet, it runs without a prompt. When the session already has a name, the person must approve the new one. Use a short name of 2 to 6 words that says what the work is.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -54,7 +54,7 @@ export const register: Register = on => {
       ...result,
       additionalContext: [
         ...(result.additionalContext ?? []),
-        `This session has no name yet. When you know what the work is about, call ${TOOL} with a short name for it.`,
+        `This session has no name yet. There is no hurry: when you are sure what the work is about, call ${TOOL} with a short name for it.`,
       ],
     }
   })
