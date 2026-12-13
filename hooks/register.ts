@@ -8,6 +8,7 @@ const TOOL_ID = `mcp__session-namer__${TOOL}`
 const MAX_LENGTH = 80
 
 const title = atom({ plugin: 'session-namer', key: 'title' } as const, null as SessionTitle)
+const isReminded = atom({ plugin: 'session-namer', key: 'isReminded' } as const, false)
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
@@ -43,9 +44,11 @@ export const register: Register = on => {
     await update($, title, () => e.session_title ?? null)
     const result = await next(e)
 
-    if (filled(e.session_title)) {
+    if (filled(e.session_title) || (await read($, isReminded))) {
       return result
     }
+
+    await update($, isReminded, () => true)
 
     return {
       ...result,

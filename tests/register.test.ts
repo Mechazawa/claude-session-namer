@@ -25,3 +25,13 @@ test('a named session asks before it is renamed', async ($, on) => {
   expect(verdict.decision).toBe('ask')
   expect(verdict.reason).toBe('Rename this session from "Old name" to "New name"?')
 })
+
+test('an unnamed session is reminded on its first prompt only', async ($, on) => {
+  on('classic.UserPromptSubmit', () => ({}))
+
+  const first = await $.classic.UserPromptSubmit({ prompt: 'one' })
+  const second = await $.classic.UserPromptSubmit({ prompt: 'two' })
+
+  expect(first.additionalContext?.length).toBe(1)
+  expect(second.additionalContext).toBeUndefined()
+})
