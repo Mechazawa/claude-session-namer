@@ -1,0 +1,5 @@
+{
+  "name": "claude-session-namer",
+  "owner": { "name": "Mechazawa" },
+  "plugins": [{ "name": "session-namer", "source": "./" }]
+}

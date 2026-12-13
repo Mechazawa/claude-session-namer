@@ -1,0 +1,10 @@
+{
+  "name": "session-namer",
+  "version": "0.1.0",
+  "description": "Lets Claude name an unnamed session itself, and rename a named one after the person approves",
+  "types": "./types/index.d.ts",
+  "license": "Unlicense",
+  "author": {
+    "name": "Mechazawa"
+  }
+}
